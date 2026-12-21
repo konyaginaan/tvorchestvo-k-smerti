@@ -103,6 +103,7 @@ h1 { font-size: 140px; line-height: 1.02; }
 
 /* слова «совесть, Бог, радость» — столбиком в правом верхнем углу, лицо мальчика открыто */
 .v-tr { background: radial-gradient(ellipse 70% 105% at 100% 0%, rgba(14,11,9,.92) 0%, rgba(14,11,9,.72) 45%, rgba(14,11,9,0) 78%); }
+.narrow .content > * { max-width: 46%; }
 .ghost-right { align-items: flex-start; }
 .ghost-right .content { text-align: right; }
 .ghost-right .content > * { margin-left: auto; max-width: 40%; }
@@ -152,7 +153,42 @@ body.pointer #counter { opacity: .7; }
   </div>
 </section>
 
-<section class="scene slide diptych" data-label="Пролог">
+<section class="scene slide top right narrow" data-label="Гипноз">
+  <img class="bg" src="img/18-hypnosis.webp" alt="Вечерняя площадь: горожане с закрытыми глазами тянутся к светящемуся флакону">
+  <div class="veil v-tr"></div>
+  <div class="content">
+    <p class="eyebrow r" style="--d:.2s">творческая сила Гренуя направлена на одно:</p>
+    <p class="quote r" style="--d:.4s">парализовать волю других</p>
+    <p class="punch r step">Это больше похоже на гипноз, чем на диалог через искусство.</p>
+  </div>
+</section>
+
+<section class="scene slide mid" data-label="Определение">
+  <img class="bg" src="img/05-baldini.webp" alt="" style="opacity:.12; filter: blur(8px)">
+  <div class="content center">
+    <p class="eyebrow r" style="--d:.2s">я буду называть творчеством</p>
+    <p class="quote r" style="--d:.4s">способность превратить пережитое в форму, обращённую к другому и оставляющую ему свободу ответить</p>
+    <p class="punch r step">Сила при этом одна и та же. Вопрос в том, куда она обращена.</p>
+  </div>
+</section>
+
+<section class="scene slide" data-label="Перенос">
+  <img class="bg" src="img/05-baldini.webp" alt="Лавка парфюмера: Гренуй смешивает духи, Бальдини смотрит поражённо">
+  <div class="veil v-deep"></div>
+  <div class="content">
+    <p class="quote r" style="--d:.3s">Так же устроен перенос</p>
+    <div class="steps r" style="--d:.6s">
+      <div class="card"><h3>Повторение</h3><p>старая пьеса, которую играют, не помня текста</p></div>
+      <span class="arrow">→</span>
+      <div class="card"><h3>Ответ</h3><p>рядом тот, кто ответит не по старым нотам</p></div>
+      <span class="arrow">→</span>
+      <div class="card"><h3>Творчество</h3><p>там, где двое выходят из предначертанных ролей</p></div>
+    </div>
+    <p class="punch r step">Духи Гренуя — перенос, на который так никто и не ответил.</p>
+  </div>
+</section>
+
+<section class="scene slide diptych" data-label="Круг">
   <div class="half">
     <img class="bg" src="img/02-market.webp" alt="Рыбный рынок, под прилавком среди рыбы кричит младенец">
     <div class="veil v-bottom"></div>
@@ -168,105 +204,96 @@ body.pointer #counter { opacity: .7; }
 <section class="scene slide right" data-label="Вопрос">
   <img class="bg" src="img/04-flask.webp" alt="Рука поднимает к свече светящийся янтарём флакон">
   <div class="veil v-bottom"></div>
-  <div class="content"><p class="quote r" style="--d:.4s">Можно ли назвать творчеством то, что от первого до последнего шага идёт к смерти?</p></div>
+  <div class="content"><p class="eyebrow r" style="--d:.2s">роман замыкает его путь в круг</p><p class="quote r" style="--d:.4s">Что Гренуй ищет, создавая собственный запах?</p></div>
 </section>
 
-<section class="scene slide" data-label="I. Чем живо живое">
-  <img class="bg" src="img/05-baldini.webp" alt="Лавка парфюмера: Гренуй смешивает духи, Бальдини смотрит поражённо">
-  <div class="veil v-deep"></div>
-  <div class="content">
-    <p class="quote r" style="--d:.3s">Творчество, как и перенос, оживает,<br>когда его кто-то принимает</p>
-    <div class="steps r step">
-      <div class="card"><h3>Повторение</h3><p>старая пьеса, которую играем, не помня текста</p></div>
-      <span class="arrow">→</span>
-      <div class="card"><h3>Другой принимает</h3><p>и не играет по старым нотам</p></div>
-      <span class="arrow">→</span>
-      <div class="card"><h3>Творчество</h3><p>форма, обращённая к другому и оставляющая ему свободу ответить</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="scene slide right" data-label="II. Ребёнок, которого ещё нет">
+<section class="scene slide right" data-label="Ребёнок, который не пахнет">
   <img class="bg" src="img/07-nurse.webp" alt="Кормилица отдаёт младенца, монах принюхивается">
   <div class="veil v-bottom"></div>
   <div class="content">
-    <p class="quote r" style="--d:.3s">«Когда я смотрю, меня видят, значит, я существую»</p>
-    <p class="cite r" style="--d:.5s">Винникотт</p>
-    <p class="punch r step">Гренуй не пахнет. Монах в ужасе спешит от него избавиться.</p>
+    <p class="quote r" style="--d:.3s">«От него вообще ничем не пахнет»</p>
+    <p class="cite r" style="--d:.5s">кормилица</p>
+    <p class="punch r step">Пугает монаха не отсутствие запаха, а то, что его самого воспринимает тот, кого он воспринять не может.</p>
   </div>
 </section>
 
-<section class="scene slide mid" data-label="II. Отвращение">
+<section class="scene slide mid" data-label="Два ответа">
   <img class="bg" src="img/07-nurse.webp" alt="" style="opacity:.12; filter: blur(8px)">
   <div class="content center">
-    <p class="eyebrow r" style="--d:.2s">Юлия Кристева: отвращение</p>
-    <p class="quote r" style="--d:.4s">«Это не я. Это не оно.<br>Но это не значит, что ничего нет»</p>
+    <p class="eyebrow r" style="--d:.2s">что значит «не пахнет»?</p>
+    <p class="quote r" style="--d:.4s">Два ответа.<br>От ответа зависит, что Гренуй искал.</p>
     <div class="cards tilt r step" style="max-width:1300px; margin-left:auto; margin-right:auto">
-      <div class="card"><h3>Не объект</h3><p>его нельзя поставить напротив себя и назвать</p></div>
-      <div class="card"><h3>Не субъект</h3><p>в нём ещё некого узнать</p></div>
+      <div class="card"><h3>Его ещё нет</h3><p>он ищет рождения</p></div>
+      <div class="card"><h3>Некому вернуть ему запах</h3><p>он ищет отмены приговора</p></div>
     </div>
   </div>
 </section>
 
-<section class="scene slide top" data-label="II. Ещё нет">
-  <img class="bg" src="img/12-cave.webp" alt="Тёмная пещера, Гренуя окутывает перламутровый туман">
-  <div class="veil v-top"></div>
+<section class="scene slide mid" data-label="Первый ответ">
+  <img class="bg" src="img/02-market.webp" alt="" style="opacity:.12; filter: blur(8px)">
   <div class="content center">
-    <p class="quote r" style="--d:.5s">«Меня никто не воспринял — и поэтому я не могу воспринять себя»</p>
-    <p class="punch r step">В нём не спрятан кто-то готовый.<br>Его ещё нет — и стать он может только в чужом восприятии.</p>
+    <p class="eyebrow r" style="--d:.2s">первый ответ</p>
+    <p class="quote r" style="--d:.4s">Его ещё нет: он не появился в глазах матери и не был никем отражён</p>
+    <div class="cards tilt r" style="--d:.7s; max-width:1300px; margin-left:auto; margin-right:auto">
+      <div class="card"><p class="tag">отвращение по Кристевой</p><h3>Не объект</h3><p>его нельзя поставить напротив себя и назвать</p></div>
+      <div class="card"><p class="tag">отвращение по Кристевой</p><h3>Не субъект</h3><p>в нём ещё некого узнать</p></div>
+    </div>
+    <p class="punch r step">Поиск запаха — попытка впервые появиться в чужих глазах, то есть родиться.</p>
   </div>
 </section>
 
-<section class="scene slide storyboard" data-label="III. Использовали">
+<section class="scene slide top right narrow" data-label="Второй ответ">
+  <img class="bg" src="img/19-mirror.webp" alt="Мансарда ночью: Гренуй стоит спиной к нам перед старым зеркалом, в зеркале только туман">
+  <div class="veil v-tr"></div>
+  <div class="content">
+    <p class="eyebrow r" style="--d:.2s">второй ответ</p>
+    <p class="quote r" style="--d:.4s">Свой запах не чувствует никто. О нём мы узнаём от других, как о своём лице из зеркала.</p>
+    <p class="punch r step">«Не пахнет» — первое, что о нём сказали, и он принял это за правду о себе.</p>
+    <p class="punch r step" style="color:#E8DDC9">Если бы я пах, от меня бы не отказались.</p>
+  </div>
+</section>
+
+<section class="scene slide storyboard" data-label="Использовали">
   <div class="strip"><img src="img/08-storyboard.webp" alt="Мадам Гайяр, дубильня, Бальдини, маркиз"></div>
   <div class="caps r" style="--d:.4s">
     <div><h3>Мадам Гайяр</h3><p>деньги</p></div>
     <div><h3>Грималь</h3><p>рабочие руки</p></div>
     <div><h3>Бальдини</h3><p>рецепты</p></div>
-    <div><h3>Маркиз</h3><p>доказательство теории</p></div>
+    <div><h3>Маркиз</h3><p>доказательство безумной теории</p></div>
   </div>
-  <p class="punch center r step">Его использовали, но не любили.</p>
+  <p class="punch center r step">Его использовали, но не любили. Полезность заменяет любовь.</p>
 </section>
 
-<section class="scene slide" data-label="III. Целым">
+<section class="scene slide" data-label="Целым">
   <img class="bg" src="img/09-plums.webp" alt="Девушка со сливами, к ней тянется золотой шлейф аромата">
   <div class="veil v-bottom"></div>
   <div class="content center"><p class="quote r" style="--d:.6s">Гренуя никто не видел целым — и он не видит целым никого.</p></div>
 </section>
 
-<section class="scene slide mid" data-label="III. Частичные объекты">
+<section class="scene slide mid" data-label="Частичные объекты">
   <img class="bg" src="img/09-plums.webp" alt="" style="opacity:.12; filter: blur(8px)">
   <div class="content center">
     <p class="eyebrow r" style="--d:.2s">мир частичных объектов</p>
     <p class="quote r" style="--d:.4s">Грудь вместо матери, запах вместо девушки</p>
     <div class="cards tilt r step" style="max-width:1300px; margin-left:auto; margin-right:auto">
-      <div class="card"><p class="tag">у Мелани Кляйн</p><h3>Младенец</h3><p>Сначала знает не мать, а грудь. Целого человека, которого можно любить и потерять, открывает позже.</p></div>
+      <div class="card"><p class="tag">у Мелани Кляйн</p><h3>Младенец</h3><p>Сначала знает не мать, а грудь.</p></div>
       <div class="card"><p class="tag">в романе</p><h3>Гренуй</h3><p>Так и остаётся у груди. Ему нужна не девушка, а её запах.</p></div>
     </div>
   </div>
 </section>
 
-<section class="scene slide top ghost-right" data-label="III. Мир внутри">
-  <img class="bg" src="img/11-boy.webp" alt="Маленький Гренуй нюхает щепку, вокруг цветные облака запахов">
-  <div class="veil v-tr"></div>
-  <div class="content" style="padding:120px 120px 0">
-    <div class="ghosts stack r" style="--d:.3s"><span>совесть</span><span>Бог</span><span>радость</span></div>
-    <p class="punch r step">Он мыслит запахами, то есть ощущениями, а не понятиями.</p>
-  </div>
-</section>
-
-<section class="scene slide mid" data-label="IV. Самодельная кожа">
+<section class="scene slide mid" data-label="Духи">
   <img class="bg" src="img/13-workshop.webp" alt="" style="opacity:.12; filter: blur(8px)">
   <div class="content center">
-    <p class="quote r" style="--d:.4s">Того, кого не сотворило чужое восприятие, остаётся творить себя самому</p>
+    <p class="quote r" style="--d:.4s">Сначала маска, потом духи</p>
     <div class="cards tilt r step" style="max-width:1300px; margin-left:auto; margin-right:auto">
-      <div class="card"><h3>Маска</h3><p>человеческий запах из кошачьего помёта, сыра и уксуса — теперь его замечают</p></div>
-      <div class="card"><h3>Духи</h3><p>из двадцати пяти убитых девушек — чтобы его любили</p></div>
+      <div class="card"><h3>Маска</h3><p>человеческий запах, который он варит себе и носит, — и его начинают замечать</p></div>
+      <div class="card"><h3>Духи</h3><p>из двадцати пяти убитых девушек — за них его будут любить</p></div>
     </div>
   </div>
 </section>
 
-<section class="scene slide top" data-label="IV. Шедевр">
+<section class="scene slide top" data-label="Шедевр">
   <img class="bg" src="img/13-workshop.webp" alt="Мастерская ночью: ряд пустых пузырьков и один светящийся флакон">
   <div class="veil v-top"></div>
   <div class="content center">
@@ -276,58 +303,79 @@ body.pointer #counter { opacity: .7; }
   </div>
 </section>
 
-<section class="scene slide top" data-label="IV. Любят запах">
+<section class="scene slide top" data-label="Грас">
   <img class="bg" src="img/16-scaffold.webp" alt="Толпа в экстазе тянет руки к эшафоту">
   <div class="veil v-top"></div>
-  <div class="content center"><p class="quote r" style="--d:.5s">Он ненавидит эту любовь: любят не его, а запах</p></div>
+  <div class="content center"><p class="quote r" style="--d:.5s">Толпа его любит, но не отвечает ему</p><p class="punch r step">её воля не встречена, а подчинена</p></div>
 </section>
 
-<section class="scene slide mid" data-label="IV. Гоним, но не скорбен">
-  <img class="bg" src="img/14-morning.webp" alt="" style="opacity:.12; filter: blur(8px)">
+<section class="scene slide mid" data-label="Ответы сходятся">
+  <img class="bg" src="img/16-scaffold.webp" alt="" style="opacity:.12; filter: blur(8px)">
   <div class="content center">
-    <p class="eyebrow r" style="--d:.2s">по Кристевой</p>
-    <p class="quote r" style="--d:.4s">Гренуй гоним, но не скорбен</p>
-    <div class="cards tilt r step" style="max-width:1300px; margin-left:auto; margin-right:auto">
-      <div class="card"><h3>Субъект Кристевой</h3><p>гоним, скорбен и потому творит: мать теряется и снова обретается в творчестве</p></div>
-      <div class="card"><h3>Гренуй</h3><p>оплакивать нечего: чтобы потерять, нужно сначала быть принятым. Он изготавливает оболочку, в которой его бы воспринимали</p></div>
+    <p class="eyebrow r" style="--d:.2s">здесь оба ответа сходятся</p>
+    <div class="cards tilt r" style="--d:.4s; max-width:1300px; margin-left:auto; margin-right:auto">
+      <div class="card"><h3>Если он искал рождения</h3><p>в Грасе его видят все, но видят не его</p></div>
+      <div class="card"><h3>Если искал отмены приговора</h3><p>сцена с кормилицей переиграна: теперь от него не отказываются</p></div>
     </div>
+    <p class="quote r step" style="margin-top:50px">Не хватало не запаха, а того, кто захотел бы его оставить. Поэтому любовь достаётся маске.</p>
   </div>
 </section>
 
-<section class="scene slide" data-label="V. Назад" style="display:block">
-  <img class="bg" src="img/15-mountain.webp" alt="Гора в разрезе, внутри тёплая полость, в ней свернулась фигура">
+<section class="scene slide top" data-label="Режиссёр">
+  <img class="bg" src="img/14-morning.webp" alt="Утро после казни в Грасе">
   <div class="veil v-top"></div>
-  <div class="content" style="height:100%; display:flex; flex-direction:column; justify-content:space-between; padding:150px 140px 120px">
-    <p class="quote center r step">Его вобрали. Но вобрали только запах.</p>
-    <div class="cards tilt apart r" style="--d:.4s">
-      <div class="card"><h3>Назад</h3><p>туда, где родился, — на кладбище Невинных</p></div>
-      <div class="card"><h3>Трапеза</h3><p>весь флакон на себя — и бродяги съедают его из любви</p></div>
-    </div>
+  <div class="content center">
+    <p class="quote r" style="--d:.4s">Духи повторяют первую сцену, только теперь он режиссёр</p>
+    <p class="punch r" style="--d:.8s">«Вы меня примете, хотите вы того или нет»</p>
+    <p class="punch r step" style="color:#E8DDC9">Наутро в Грасе стыд, молчание и забвение. Никто не изменился, и он тоже.</p>
   </div>
 </section>
 
-<section class="scene slide mid" data-label="VI. Так творчество ли это?">
+<section class="scene slide top right narrow" data-label="Конец">
+  <img class="bg" src="img/03-fire.webp" alt="Ночное кладбище Невинных, круг бродяг у костра">
+  <div class="veil v-tr"></div>
+  <div class="content">
+    <p class="eyebrow r" style="--d:.2s">туда, где родился</p>
+    <p class="quote r" style="--d:.4s">Принять значит поглотить</p>
+    <p class="punch r step">Его вобрали. Но вобрали только запах.</p>
+  </div>
+</section>
+
+<section class="scene slide mid" data-label="Так творчество ли это?">
   <img class="bg" src="img/16-scaffold.webp" alt="Толпа в экстазе тянет руки к эшафоту">
   <div class="veil v-blood"></div>
   <div class="content center">
-    <p class="eyebrow r" style="--d:.2s">та же сила, что движет любым художником</p>
-    <p class="quote r" style="--d:.4s">Творчество ли это?</p>
+    <p class="eyebrow r" style="--d:.2s">та же сила, что движет любым художником: жадная, всевидящая, беспощадная к материалу</p>
+    <p class="quote r" style="--d:.4s">Так творчество ли это? Да.</p>
     <div class="cards tilt r step" style="max-width:1300px; margin-left:auto; margin-right:auto">
-      <div class="card"><h3>Творчество к жизни</h3><p>оставляет другому свободу ответить, и это меняет обоих</p></div>
-      <div class="card"><h3>Творчество к смерти</h3><p>обращено к другому, только чтобы его захватить; отменяет и другого, и самого автора</p></div>
+      <div class="card"><h3>Творчество к жизни</h3><p>форма, обращённая к другому и оставляющая ему свободу ответить</p></div>
+      <div class="card"><h3>Творчество к смерти</h3><p>обращено к другому только затем, чтобы его захватить. А ни родиться, ни быть принятым по принуждению нельзя</p></div>
     </div>
   </div>
 </section>
 
-<section class="scene slide" data-label="Эпилог">
+<section class="scene slide" data-label="Кабинет">
   <img class="bg" src="img/17-office.webp" alt="Вечерний кабинет аналитика, между креслами дымка">
   <div class="veil v-deep"></div>
   <div class="content">
-    <p class="quote r" style="--d:.3s">Кажется, что переноса нет</p>
-    <div class="chips r" style="--d:.6s"><span class="chip">сонливость</span><span class="chip">пустота</span><span class="chip">растерянность</span></div>
+    <p class="quote r" style="--d:.3s">Рядом с ними ничем не пахнет</p>
+    <div class="chips r" style="--d:.6s"><span class="chip">сонливость</span><span class="chip">пустота</span><span class="chip">скука</span><span class="chip">отвращение</span></div>
     <div class="cards r step">
-      <div class="card"><p>Перенос не спрятан — он ещё не родился.</p></div>
-      <div class="card"><p>Катастрофа уже случилась — но рядом не было никого, кто помог бы её пережить.</p><p class="small">Винникотт, «Страх распада»</p></div>
+      <div class="card"><h3>Может быть, перенос ещё не родился</h3><p>и узнаём мы о нём только телом: по сонливости, по пустоте</p></div>
+      <div class="card"><h3>А может быть, он есть</h3><p>и выглядит как скука и отвращение. Тогда пациент ставит нас на место кормилицы</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="scene slide mid" data-label="Ответить">
+  <img class="bg" src="img/17-office.webp" alt="" style="opacity:.12; filter: blur(8px)">
+  <div class="content center">
+    <p class="eyebrow r" style="--d:.2s">мог ли Гренуй выбраться из своего круга?</p>
+    <p class="quote r" style="--d:.4s">В романе никто не попробовал ему ответить.<br>Пациент пришёл, и это уже обращение.</p>
+    <div class="cards tilt r step" style="max-width:1500px; margin-left:auto; margin-right:auto">
+      <div class="card"><h3>Не отказаться от него</h3><p>как кормилица</p></div>
+      <div class="card"><h3>Не поддаться ему</h3><p>как толпа в Грасе</p></div>
+      <div class="card"><h3>Ответить свободно</h3><p>только так повторение может стать творчеством</p></div>
     </div>
   </div>
 </section>
@@ -336,8 +384,8 @@ body.pointer #counter { opacity: .7; }
   <img class="bg" src="img/18-dawn.webp" alt="Кладбище на рассвете, погасший костёр, пустой флакон">
   <div class="veil v-top"></div>
   <div class="content center">
-    <p class="punch r" style="--d:.3s; color:#E8DDC9">Гренуй ни к кому не пришёл. Пациент пришёл, и это уже обращение.</p>
-    <p class="quote r step">Гренуя в конце съели — и так и не учуяли.<br>Наша работа — учуять того, кто сам себя не чует.</p>
+    <p class="quote r" style="--d:.3s">Гренуя в конце съели и так и не учуяли.</p>
+    <p class="quote r step" style="margin-top:24px">Наша работа — учуять того, кто сам себя не чует.</p>
   </div>
 </section>
 
