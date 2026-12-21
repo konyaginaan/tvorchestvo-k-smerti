@@ -394,7 +394,7 @@ body.pointer #counter { opacity: .7; }
     <p class="eyebrow r" style="--d:.2s">статья, заметки и источники</p>
     <p class="quote r" style="--d:.4s">Творчество к смерти</p>
     <div class="qr r" style="--d:.7s" id="qr"></div>
-    <p class="url r" style="--d:.9s">konyaginaan.github.io/tvorchestvo-k-smerti</p>
+    <p class="url r" style="--d:.9s">konyaginaan.github.io/tvorchestvo-k-smerti/show.html</p>
     <p class="author r" style="--d:1.1s">Конягина Анастасия</p>
     <p class="r" style="--d:1.4s"><button class="restart" id="restart">↺ в начало</button> <a class="restart" href="article.html">читать статью →</a></p>
   </div>
@@ -481,7 +481,7 @@ setTimeout(() => hint.classList.add('hide'), 6000);
 
 // QR-код на последнем кадре
 try {
-  const qr = qrcode(0, 'M'); qr.addData('https://konyaginaan.github.io/tvorchestvo-k-smerti/'); qr.make();
+  const qr = qrcode(0, 'M'); qr.addData('https://konyaginaan.github.io/tvorchestvo-k-smerti/show.html'); qr.make();
   document.getElementById('qr').innerHTML = qr.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
 } catch (e) { document.getElementById('qr').remove(); }
 

@@ -221,7 +221,7 @@ const SCENES = [
   { label: 'Финал', back: P + '17-back.webp', alt: 'Кладбище на рассвете, пепел костра и пустой флакон',
     html: '<div class="cap top center dark"><p class="quote r">Гренуя в конце съели и так и не учуяли.</p><p class="quote r step" style="margin-top:24px">Наша работа — учуять того, кто сам себя не чует.</p></div>' },
   { label: 'Спасибо', end: true,
-    html: '<div><p class="eyebrow r">спасибо</p><p class="quote r" style="--d:1.2s">Творчество к смерти</p><div class="qr r" style="--d:1.4s" id="qr"></div><p class="url r" style="--d:1.6s">konyaginaan.github.io/tvorchestvo-k-smerti</p><p class="author r" style="--d:1.8s">Конягина Анастасия</p><p class="r" style="--d:2s"><button class="btn" id="restart">↺ в начало</button></p></div>' }
+    html: '<div><p class="eyebrow r">спасибо</p><p class="quote r" style="--d:1.2s">Творчество к смерти</p><div class="qr r" style="--d:1.4s" id="qr"></div><p class="url r" style="--d:1.6s">konyaginaan.github.io/tvorchestvo-k-smerti/paper.html</p><p class="author r" style="--d:1.8s">Конягина Анастасия</p><p class="r" style="--d:2s"><button class="btn" id="restart">↺ в начало</button></p></div>' }
 ];
 </script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
@@ -377,7 +377,7 @@ addEventListener('click', e => { if (e.target.closest('a, button') || document.b
 let pt; addEventListener('mousemove', () => { document.body.classList.add('pointer'); clearTimeout(pt); pt = setTimeout(() => document.body.classList.remove('pointer'), 1800); });
 setTimeout(() => document.getElementById('hint').classList.add('hide'), 6000);
 document.addEventListener('click', e => { if (e.target.id === 'restart' || e.target.id === 'home') { e.stopPropagation(); show(0); } }, true);
-try { const qr = qrcode(0, 'M'); qr.addData('https://konyaginaan.github.io/tvorchestvo-k-smerti/'); qr.make(); const q = document.getElementById('qr'); if (q) q.innerHTML = qr.createSvgTag({ cellSize: 8, margin: 0, scalable: true }); } catch (e) {}
+try { const qr = qrcode(0, 'M'); qr.addData('https://konyaginaan.github.io/tvorchestvo-k-smerti/paper.html'); qr.make(); const q = document.getElementById('qr'); if (q) q.innerHTML = qr.createSvgTag({ cellSize: 8, margin: 0, scalable: true }); } catch (e) {}
 
 const start = parseInt(location.hash.slice(1), 10);
 show(isNaN(start) ? 0 : start - 1);
