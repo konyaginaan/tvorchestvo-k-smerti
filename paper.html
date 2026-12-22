@@ -153,48 +153,43 @@ const SCENES = [
   // первая подпись этого слайда пустая: к ней привязан старый сдвиг из режима правки (слайд 2), видимую подпись он не трогает
   { label: 'Определение', back: P + '05b-back.webp', dim: true,
     html: '<div class="cap" style="display:none"></div>' +
-      '<div class="cap center" style="bottom:auto; top:230px"><p class="eyebrow r">я буду называть творчеством к жизни</p><p class="quote r" style="--d:1.2s">способность превратить пережитое в форму, обращённую к другому и оставляющую ему свободу ответить</p><p class="punch r step" style="margin-top:50px">Сила при этом одна и та же. Вопрос в том, куда она обращена.</p></div>' },
+      '<div class="cap center" style="bottom:auto; top:230px"><p class="eyebrow r">я буду называть творчеством к жизни</p><p class="quote r" style="--d:1.2s">способность превратить пережитое в форму, обращённую к другому и оставляющую ему свободу ответить</p><p class="punch r step" style="margin-top:50px">Творчество к смерти, напротив, исключает возможность диалога,<br>гипнотизируя адресата.</p></div>' },
   { label: 'Перенос', back: P + '05b-back.webp', alt: 'Лавка парфюмера: Гренуй переливает духи, Бальдини поражён',
     figs: [{ src: P + '05-fig-g.webp', left: 25, top: 32, width: 20, d: .55, behind: true }, { src: P + '05-fig-baldini2.webp', left: 51, top: 31, width: 24, d: .55, behind: true }],
     fronts: [{ src: P + '05-front.webp', left: -1, top: 45, width: 102, d: .8 }],
-    html: '<div class="cap top center dark" style="left:120px; right:120px; top:90px"><p class="quote r">Так же устроен перенос</p><p class="punch r step" style="margin-top:6px; font-size:40px">Духи Гренуя — перенос. Отвечали на него все, но только так, как он предписывал.</p></div>' +
-      '<div class="cap center" style="left:300px; right:300px"><div class="labels r" style="--d:1.6s">' + lab('Повторение', 'старая пьеса') + lab('Ответ', 'рядом тот, кто ответит не по старым нотам') + lab('Творчество', 'там, где двое выходят из предначертанных ролей') + '</div></div>' },
-  { label: '1738', back: P + '02-back.webp', alt: 'Рыбный рынок в жаркий день, торговка с ножом',
+    html: '<div class="cap top center dark" style="left:120px; right:120px; top:90px"><p class="quote r">В переносе также присутствует творчество</p><p class="punch r step" style="margin-top:6px; font-size:40px; color:#F2EADC">На духи Гренуя тоже можно посмотреть как на перенос.<br>Отвечали на него все, но только так, как он предписывал.</p></div>' +
+      '<div class="cap center" style="left:300px; right:300px"><div class="labels r" style="--d:1.6s">' + lab('К жизни или к смерти', 'зависит от того, какие возможности к ответу есть у терапевта и насколько силён компонент нападения на связи') + lab('Творчество к жизни', 'возникает именно там, где двое стремятся выйти из предначертанных ролей') + '</div></div>' },
+  // оба года на одном слайде: в тексте на них один щелчок, 1767 появляется сам
+  { label: 'Круг', back: P + '02-back.webp', alt: 'Рыбный рынок в жаркий день, торговка с ножом',
     figs: [{ src: P + '02-fig.webp', left: 24, top: 30, width: 19, d: .6, behind: true, enter: 'left' }],
     fronts: [{ src: P + '02-front.webp', left: -1, top: 67, width: 102, d: .85 }],
-    html: '<div class="cap top right"><p class="year r">1738</p><p class="punch r" style="--d:1.3s">Против любви, но за жизнь</p></div>' },
-  // сдвиг подписи перенесён сюда из режима правки (раньше это был слайд 2)
-  { label: '1767', back: P + '03-back.webp', alt: 'Ночное кладбище, бродяги тянутся к костру',
-    figs: [{ src: P + '03-fig.webp', left: 3, top: 50, width: 44, d: .6, behind: true }],
-    fronts: [{ src: P + '03-front.webp', left: 0, top: 67, width: 100, d: .85 }],
-    html: '<div class="cap top right"><div class="r step" style="translate:72px -23px"><p class="year">1767</p><p class="punch">За любовь, но против жизни</p></div></div>' },
+    html: '<div class="cap top right dark" style="width:40%"><p class="year r">1738</p><p class="punch r" style="--d:1.3s; color:#F2EADC">Против любви, но за жизнь</p><p class="year r" style="--d:4s; margin-top:50px">1767</p><p class="punch r" style="--d:4.3s; color:#F2EADC">За любовь, но против жизни</p></div>' },
   { label: 'Вопрос', back: P + '04-back.webp', alt: 'Тёмная комната, свеча и светящийся флакон',
     figs: [{ src: P + '04-fig.webp', left: 20, top: 38, width: 10, d: .6, enter: 'up' }],
-    html: '<div class="cap top right"><p class="eyebrow r" style="--d:.9s">роман замыкает его путь в круг</p><p class="quote r" style="--d:1.2s">Что Гренуй ищет, создавая собственный запах?</p></div>' },
+    html: '<div class="cap top right"><p class="eyebrow r" style="--d:.9s">между началом и концом</p><p class="quote r" style="--d:1.2s">Гренуй всё время что-то ищет, создавая собственный запах. Но что?</p></div>' },
   { label: 'Ребёнок, который не пахнет', back: P + '07-back.webp', alt: 'Монастырские ворота: кормилица отдаёт младенца, монах принюхивается',
     figs: [{ src: P + '07-fig-nurse.webp', left: 9, top: 41, width: 20, d: .65, enter: 'left', at: 1.0 },
            { src: P + '07-fig-monk.webp', left: 29, top: 42, width: 20, d: .6, enter: 'right', at: 1.0 }],
-    html: '<div class="cap right dark" style="width:44%"><p class="quote r">«От него вообще ничем не пахнет»</p><p class="cite r" style="--d:1.3s">кормилица</p><p class="punch r step">Пугает монаха не отсутствие запаха, а то, что его самого воспринимает тот, кого он воспринять не может.</p></div>' },
+    html: '<div class="cap right dark" style="width:44%"><p class="quote r">От Гренуя<br>ничем не пахнет</p><p class="punch r" style="--d:2.4s; color:#F2EADC">Монаха Терье пугает то, что к нему принюхивается тот, кого он воспринять не может.</p></div>' },
   { label: 'Два ответа', back: P + '07-back.webp', dim: true,
-    html: '<div class="cap center" style="bottom:auto; top:220px"><p class="eyebrow r">что значит «не пахнет»?</p><p class="quote r" style="--d:1.2s">Два ответа.<br>От ответа зависит, что Гренуй искал.</p><div class="labels r step" style="margin-top:50px">' + lab('Его ещё нет', 'он ищет рождения') + lab('Некому вернуть ему запах', 'он ищет отмены приговора') + '</div></div>' },
+    html: '<div class="cap center" style="bottom:auto; top:220px"><p class="eyebrow r">что значит это «не пахнет»?</p><p class="quote r" style="--d:1.2s">Я вижу два ответа</p><div class="r step" style="margin-top:30px"><p class="punch">От ответа зависит, что Гренуй искал.</p><div class="labels" style="margin-top:40px">' + lab('Его ещё нет', 'он ищет рождения') + lab('Некому показать ему его запах', 'он ищет отмены приговора') + '</div></div></div>' },
   { label: 'Первый ответ', back: P + '02-back.webp', dim: true,
-    html: '<div class="cap center" style="bottom:auto; top:170px"><p class="eyebrow r">первый ответ</p><p class="quote r" style="--d:1.2s">Его ещё нет: он не появился в глазах матери и не был никем отражён</p><div class="labels r" style="--d:1.8s; margin-top:40px">' + lab('Не объект', 'его нельзя поставить напротив себя и назвать', 'отвращение по Кристевой') + lab('Не субъект', 'в нём ещё некого узнать', 'отвращение по Кристевой') + '</div><p class="punch r step" style="margin-top:40px">Поиск запаха — попытка впервые появиться в чужих глазах, то есть родиться.</p></div>' },
+    html: '<div class="cap center" style="bottom:auto; top:170px"><p class="eyebrow r">первый ответ</p><p class="quote r" style="--d:1.2s">Его как субъекта ещё нет: он не появился в глазах матери и не был никем отражён</p><div class="labels r" style="--d:1.8s; margin-top:40px">' + lab('Ни объект, ни субъект', 'в нём ещё некого узнать', 'отвращение по Кристевой') + '</div><p class="punch r step" style="margin-top:40px">Тогда поиск запаха — это попытка впервые появиться в чужих глазах,<br>то есть родиться.</p></div>' },
   { label: 'Второй ответ', back: P + '19-back.webp', alt: 'Мансарда ночью: Гренуй стоит спиной к нам перед старым зеркалом, в зеркале только туман',
     figs: [{ src: P + '01-fig.webp', left: 24.5, top: 31, width: 9, d: .55, enter: 'up' }],
     html: '<div class="cap top right" style="width:46%"><p class="eyebrow r" style="--d:.9s">второй ответ</p><p class="quote r" style="--d:1.2s">Свой запах не чувствует никто. О нём мы узнаём от других, как о своём лице из зеркала.</p></div>' +
-      '<div class="cap right" style="width:46%"><p class="punch r step">«Не пахнет» — первое, что о нём сказали, и он принял это за правду о себе.</p><p class="punch r step" style="color:#E8DDC9">Если бы я пах, от меня бы не отказались.</p></div>' },
+      '<div class="cap right" style="width:46%"><p class="punch r step">«Не пахнет» — первое, что о нём сказали, и он принял это за правду о себе.</p><p class="punch r step" style="color:#E8DDC9">Тогда он ищет не рождения, а отмены приговора: если бы я пах, от меня бы не отказались.</p></div>' },
   { label: 'Использовали', back: P + '05-back.webp', dim: true,
     figs: [{ src: P + '08-fig-gaillard.webp', left: 10.6, top: 17, width: 16.2, d: .6, at: .9 }, { src: P + '08-fig-grimal.webp', left: 30.3, top: 17, width: 18.7, d: .6, at: 1.2 },
            { src: P + '05-fig-baldini.webp', left: 51.1, top: 17, width: 18.6, d: .6, at: 1.5 }, { src: P + '08-fig-marquis.webp', left: 72.3, top: 17, width: 17.9, d: .6, at: 1.8 }],
-    html: '<div class="cap center" style="bottom:140px"><div class="labels r" style="--d:2.4s">' + lab('Мадам Гайяр', 'деньги') + lab('Грималь', 'рабочие руки') + lab('Бальдини', 'рецепты') + lab('Маркиз', 'доказательство безумной теории') + '</div></div>' +
-      '<div class="cap top center dark" style="top:60px"><p class="punch r step">Его использовали, но не любили. Полезность заменяет любовь.</p></div>' },
+    html: '<div class="cap center" style="bottom:90px"><p class="quote r" style="--d:2.4s">Вереница людей, и каждый берёт своё</p><p class="punch r step">Его использовали, но не любили. Полезность заменяет любовь.</p></div>' },
   { label: 'Целым', back: P + '09b-back.webp', alt: 'Дворик в вечер фейерверка: девушка чистит сливы, сзади подкрадывается Гренуй',
     figs: [{ src: P + '09-fig-girl.webp', left: 59, top: 21, width: 24, d: .55, behind: true, enter: 'up', at: 1.0 }, { src: P + '09-fig-g.webp', left: 30, top: 30, width: 20, d: .55, behind: true, enter: 'left', at: 1.8 }],
     fronts: [{ src: P + '09-front.webp', left: 8, top: 52.5, width: 92, d: .7 }],
     smell: ['M 74.5 45 C 70 34, 62 40, 56 36 S 50 34, 47 36.5', 'M 66 29 C 61 24, 57 34, 53 32 S 49 35, 47 37', 'M 73 47 C 68 56, 60 48, 55 42 S 50 38, 47.5 37.5'],
-    html: '<div class="cap left top" style="width:44%"><p class="quote r" style="--d:1.4s">Гренуя никто не видел целым — и он не видит целым никого.</p></div>' },
+    html: '<div class="cap center dark" style="bottom:50px"><p class="quote r" style="--d:1.4s; font-size:58px">Никто не воспринимал его как что-то большее, чем часть,<br>и он не видит целым никого.</p></div>' },
   { label: 'Частичные объекты', back: P + '09-back.webp', dim: true,
-    html: '<div class="cap center" style="bottom:auto; top:220px"><p class="eyebrow r">мир частичных объектов</p><p class="quote r" style="--d:1.2s">Грудь вместо матери, запах вместо девушки</p><div class="labels r step" style="margin-top:50px">' + lab('Младенец', 'Сначала знает не мать, а грудь.', 'у Мелани Кляйн') + lab('Гренуй', 'Так и остаётся у груди. Ему нужна не девушка, а её запах.', 'в романе') + '</div></div>' },
+    html: '<div class="cap center" style="bottom:auto; top:220px"><p class="eyebrow r">Мелани Кляйн назвала бы это</p><p class="quote r" style="--d:1.2s">миром частичных объектов</p><div class="labels r step" style="margin-top:50px">' + lab('Младенец', 'Сначала знает часть матери: запах, грудь.', 'у Мелани Кляйн') + lab('Гренуй', 'Так и остаётся на этом этапе. Ему нужна не девушка, а её запах.', 'в романе') + '</div></div>' },
   { label: 'Духи', back: P + '13-back.webp', dim: true,
     html: '<div class="cap center" style="bottom:auto; top:240px"><p class="quote r">Сначала маска, потом духи</p><div class="labels r" style="--d:1.6s; margin-top:50px">' + lab('Маска', 'человеческий запах, который он варит себе и носит, — и его начинают замечать') + lab('Духи', 'из двадцати пяти убитых девушек — за них его будут любить') + '</div></div>' },
   { label: 'Шедевр', back: P + '13-back.webp', alt: 'Мастерская ночью: ряд пустых пузырьков и один светящийся флакон',
@@ -203,21 +198,19 @@ const SCENES = [
     figs: [{ src: P + '14-fig-g.webp', left: 59.5, top: 23.5, width: 9, d: 0, enter: 'up' }, { src: P + '14-fig-crowd.webp', left: 10, top: 60, width: 80, d: .95, sway: false }],
     html: '<div class="cap top left dark" style="left:110px; width:44%; top:90px"><p class="quote r" style="--d:1.6s">Толпа падает перед ним в экстазе</p></div>' },
   { label: 'Ответы сходятся', back: P + '14c-back.webp', dim: true,
-    html: '<div class="cap center" style="bottom:auto; top:200px"><p class="eyebrow r">здесь оба ответа сходятся</p><div class="labels r" style="--d:1.2s">' + lab('Если он искал рождения', 'в Грасе его видят все, но видят не его') + lab('Если искал отмены приговора', 'сцена с кормилицей переиграна: теперь от него не отказываются') + '</div><p class="quote r step" style="margin-top:50px">Не хватало не запаха, а того, кто захотел бы его оставить. Поэтому любовь достаётся маске.</p></div>' },
+    html: '<div class="cap center" style="bottom:auto; top:200px"><p class="eyebrow r">здесь оба ответа сходятся</p><div class="labels r" style="--d:1.2s">' + lab('Если он искал рождения', 'в Грасе его видят все, но видят не его') + lab('Если искал отмены приговора', 'сцена с кормилицей переиграна: теперь от него не отказываются. Но это ничего не меняет') + '</div><p class="quote r step" style="margin-top:50px">Любовь достаётся маске.</p></div>' },
   { label: 'Режиссёр', back: P + '15-back.webp', alt: 'Утро после казни: пустой помост, на мостовой платки и лепестки',
-    html: '<div class="cap top center dark"><p class="quote r" style="--d:1.2s">Толпа отвечает ему, но по его нотам:<br>её воля не встречена, а подчинена</p><p class="punch r step">Духи повторяют первую сцену, только теперь он режиссёр:<br>«Вы меня примете, хотите вы того или нет»</p></div>' +
-      '<div class="cap center dark"><p class="punch r step" style="color:#E8DDC9">Наутро в Грасе стыд, молчание и забвение.<br>Никто не изменился, и он тоже.</p></div>' },
+    html: '<div class="cap top center dark"><p class="quote r" style="--d:1.2s">Толпа отвечает ему по его нотам:<br>её воля не встречена, а подчинена</p><p class="punch r step">Духи повторяют первую сцену, только теперь он режиссёр:<br>«Вы меня примете, хотите вы того или нет»</p></div>' +
+      '<div class="cap center dark"><p class="punch r step" style="color:#E8DDC9">Наутро в Грасе стыд и забвение:<br>произошедшее никого не меняет, не становится опытом.</p></div>' },
   { label: 'Конец', back: P + '03-back.webp', alt: 'Ночное кладбище Невинных, бродяги тянутся к костру',
     figs: [{ src: P + '03-fig.webp', left: 3, top: 50, width: 44, d: .6, behind: true }],
     fronts: [{ src: P + '03-front.webp', left: 0, top: 67, width: 100, d: .85 }],
-    html: '<div class="cap top right dark" style="top:200px"><p class="eyebrow r" style="--d:.9s">туда, где родился</p><p class="quote r" style="--d:1.2s">Принять значит поглотить</p><p class="punch r step">Его вобрали. Но вобрали только запах.</p></div>' },
+    html: '<div class="cap top right dark" style="top:200px"><p class="eyebrow r" style="--d:.9s">Гренуй возвращается в свою колыбель</p><p class="quote r" style="--d:1.2s">Буквальная форма принятия — поглощение</p></div>' },
   { label: 'Так творчество ли это?', back: P + '14c-back.webp', dim: true,
-    html: '<div class="cap center" style="bottom:auto; top:220px"><p class="eyebrow r">та же сила, что движет любым художником: жадная, всевидящая, беспощадная к материалу</p><p class="quote r" style="--d:1.2s">Так творчество ли это? Да.</p><div class="labels r step" style="margin-top:50px">' + lab('Творчество к жизни', 'форма, обращённая к другому и оставляющая ему свободу ответить') + lab('Творчество к смерти', 'обращено к другому только затем, чтобы его захватить. А ни родиться, ни быть принятым по принуждению нельзя') + '</div></div>' },
+    html: '<div class="cap center" style="bottom:auto; top:220px"><p class="eyebrow r">та же сила, что движет любым художником: жадная, всевидящая, беспощадная к материалу</p><p class="quote r" style="--d:1.2s">Так творчество ли это? Да.</p><div class="labels r step" style="margin-top:50px">' + lab('Творчество к жизни', 'форма, обращённая к другому и оставляющая ему свободу ответить') + lab('Творчество к смерти', 'обращено к другому только затем, чтобы его захватить. Но ни родиться, ни быть принятым без воли другого нельзя') + '</div></div>' },
   { label: 'Кабинет', back: P + '16-back.webp', alt: 'Вечерний кабинет аналитика, между креслами дымка',
-    html: '<div class="cap top center"><p class="quote r">Рядом с ними ничем не пахнет</p><div class="chips r" style="--d:1.3s; justify-content:center"><span class="chip">сонливость</span><span class="chip">пустота</span><span class="chip">скука</span><span class="chip">отвращение</span></div></div>' +
-      '<div class="cap center"><div class="labels r step">' + lab('Может быть, перенос ещё не родился', 'и узнаём мы о нём только телом: по сонливости, по пустоте') + lab('А может быть, он есть', 'и выглядит как скука и отвращение. Тогда пациент ставит нас на место кормилицы, и всё решает, вернём ли мы его обратно') + '</div></div>' },
-  { label: 'Ответить', back: P + '16-back.webp', dim: true,
-    html: '<div class="cap center" style="bottom:auto; top:220px"><p class="eyebrow r">мог ли Гренуй выбраться из своего круга?</p><p class="quote r" style="--d:1.2s">В романе ему отвечали либо отказом, либо по его нотам.<br>Пациент пришёл, и это уже обращение.</p><div class="labels r step" style="margin-top:50px">' + lab('Не отказаться от него', 'как кормилица') + lab('Не поддаться ему', 'как толпа в Грасе') + lab('Ответить свободно', 'только так повторение может стать творчеством') + '</div></div>' },
+    html: '<div class="cap top center"><p class="quote r">Рядом с некоторыми ничем не пахнет</p><div class="chips r" style="--d:1.3s; justify-content:center"><span class="chip">бесплодные поиски</span><span class="chip">ощущение пустоты</span><span class="chip">невозможность диалога</span></div></div>' +
+      '<div class="cap center"><div class="labels r step">' + lab('Может быть, символически человек ещё не родился', 'узнать о нём можно только телом: по сонливости, по пустоте, скуке') + lab('Пациент ставит нас на место кормилицы', 'и всё решает, насколько мы можем вынести это') + '</div></div>' },
   { label: 'Финал', back: P + '17-back.webp', alt: 'Кладбище на рассвете, пепел костра и пустой флакон',
     html: '<div class="cap top center dark"><p class="quote r">Гренуя в конце съели и так и не учуяли.</p><p class="quote r step" style="margin-top:24px">Наша работа — учуять того, кто сам себя не чует.</p></div>' },
   { label: 'Спасибо', end: true,
@@ -311,6 +304,7 @@ function measure(s) {      // точка опоры каждого слоя от
   });
 }
 addEventListener('resize', () => { geo = null; });
+stage.addEventListener('load', () => { geo = null; }, true);   // картинка догрузилась — измерить слои заново
 function frame(now) {
   const s = slides[cur];
   if (s && !calm) {
