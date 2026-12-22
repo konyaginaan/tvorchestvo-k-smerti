@@ -26,13 +26,20 @@ body.pointer { cursor: default; }
 /* назад — то же самое в обратную сторону */
 .slide.leave-back { visibility: visible; z-index: 1; pointer-events: none; animation: from-depth 1.6s cubic-bezier(.65,0,.7,.5) reverse forwards; }
 .slide.enter-back { z-index: 3; animation: pass-under 1.6s cubic-bezier(.3,.3,.6,1) reverse both; }
-@keyframes pass-under { 0% { transform: none; opacity: 1; filter: none; } 25% { opacity: 1; } 80% { opacity: 0; } 100% { transform: translateY(16%) scale(2.6); opacity: 0; filter: blur(8px); } }
-@keyframes from-depth { 0% { transform: scale(.7); opacity: 0; filter: brightness(.45); } 20% { opacity: 1; } 100% { transform: none; opacity: 1; filter: none; } }
+@keyframes pass-under { 0% { transform: none; opacity: 1; } 25% { opacity: 1; } 80% { opacity: 0; } 100% { transform: translateY(16%) scale(2.6); opacity: 0; } }
+@keyframes from-depth { 0% { transform: scale(.7); opacity: 0; } 20% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+/* фильтры на весь кадр тормозили переход, поэтому сцена светлеет через чёрную накладку */
+.slide::after { content: ''; position: absolute; inset: 0; z-index: 9; background: #000; opacity: 0; pointer-events: none; }
+.slide.enter-fwd::after { animation: lighten 1.6s cubic-bezier(.3,.5,.35,1) both; }
+.slide.leave-back::after { animation: lighten 1.6s cubic-bezier(.65,0,.7,.5) reverse forwards; }
+@keyframes lighten { from { opacity: .55; } to { opacity: 0; } }
+.slide.enter-fwd, .slide.enter-back, .slide.leave-fwd, .slide.leave-back { will-change: transform, opacity; }
 
 /* бумажная сцена: слои на разной глубине */
 .pt { position: absolute; inset: 0; overflow: hidden; }
 .pt-stage { position: absolute; perspective: 1800px; perspective-origin: 50% 35%; }
-.pl { position: absolute; transform-origin: 50% 100%; will-change: scale, translate; }
+.pl { position: absolute; transform-origin: 50% 100%; }
+.on .pl { will-change: scale, translate; }
 .pl.back { inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 55%; }
 .pl.fig { height: auto; opacity: 0; transform-origin: 50% 100%;
   filter: drop-shadow(14px 16px 12px rgba(0,0,0,.55));
@@ -43,7 +50,7 @@ body.pointer { cursor: default; }
 .pl.fig.in-up { transition: opacity .6s ease-out, transform 2.4s cubic-bezier(.3,1.35,.5,1); transition-delay: var(--in, .8s); }
 .on .pl.fig { opacity: 1; transform: none; }
 .pl.fig.in-none { opacity: 1; transform: none; transition: none; }
-.pl.fig.sway { animation: sway 7s ease-in-out infinite; animation-delay: var(--sd, 0s); }
+.on .pl.fig.sway { animation: sway 7s ease-in-out infinite; animation-delay: var(--sd, 0s); }
 @keyframes sway { 0%, 100% { rotate: -1deg; } 50% { rotate: 1deg; } }
 
 /* текст */
@@ -52,7 +59,7 @@ body.pointer { cursor: default; }
 .cap.center { text-align: center; }
 .cap.right { left: auto; width: 58%; text-align: right; }
 .cap.left { right: auto; width: 52%; }
-.cap::before { content: ''; position: absolute; inset: -180px -260px; z-index: -1; background: radial-gradient(ellipse closest-side at center, rgba(14,11,9,.42) 0%, rgba(14,11,9,.28) 45%, rgba(14,11,9,.1) 75%, rgba(14,11,9,0) 100%); filter: blur(30px); }
+.cap::before { content: ''; position: absolute; inset: -180px -260px; z-index: -1; background: radial-gradient(ellipse closest-side at center, rgba(14,11,9,.42) 0%, rgba(14,11,9,.28) 45%, rgba(14,11,9,.1) 75%, rgba(14,11,9,0) 100%); }
 .cap.dark::before { background: radial-gradient(ellipse closest-side at center, rgba(14,11,9,.72) 0%, rgba(14,11,9,.55) 50%, rgba(14,11,9,.22) 78%, rgba(14,11,9,0) 100%); }
 h1, .quote, .punch, .big, .year { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; margin: 0; }
 h1 { font-size: 140px; line-height: 1.02; }
@@ -65,10 +72,10 @@ h1 { font-size: 140px; line-height: 1.02; }
 .big { font-size: 100px; line-height: 1.15; }
 .year { font-size: 140px; line-height: 1; }
 .cap p, .cap h1 { text-shadow: 0 1px 3px rgba(0,0,0,.95), 0 2px 22px rgba(0,0,0,.9); }
-.r { opacity: 0; transform: translateY(24px); filter: blur(6px); transition: opacity 1.1s ease-out, transform 1.1s ease-out, filter 1.1s ease-out; transition-delay: var(--d, 1s); }
-.on .r { opacity: 1; transform: none; filter: none; }
-.on .r.step { opacity: 0; transform: translateY(24px); filter: blur(6px); transition-delay: 0s; }
-.on .r.step.shown { opacity: 1; transform: none; filter: none; }
+.r { opacity: 0; transform: translateY(24px); transition: opacity 1.1s ease-out, transform 1.1s ease-out; transition-delay: var(--d, 1s); }
+.on .r { opacity: 1; transform: none; }
+.on .r.step { opacity: 0; transform: translateY(24px); transition-delay: 0s; }
+.on .r.step.shown { opacity: 1; transform: none; }
 
 /* этикетки */
 .labels { display: flex; gap: 26px; margin-top: 30px; }
@@ -104,7 +111,6 @@ canvas.smoke { position: absolute; inset: 0; width: 100%; height: 100%; z-index:
 .ghosts span:nth-child(2) { margin-left: 90px; opacity: .8; } .ghosts span:nth-child(3) { margin-left: 30px; opacity: .6; }
 .chips { display: flex; gap: 14px; margin-top: 18px; } .chip { font-family: 'Caveat', cursive; font-size: 34px; color: var(--ink); background: #EDE3CF; padding: 2px 22px; transform: rotate(-2deg); box-shadow: 0 8px 20px rgba(0,0,0,.45); } .chip:nth-child(2) { transform: rotate(1.5deg); }
 .cap.center .labels { justify-content: center; } .cap .labels .label { max-width: 520px; }
-.pl.back.dim { filter: brightness(.35) blur(6px); }
 @media (prefers-reduced-motion: reduce) { .slide, .r, .pl { transition: none !important; animation: none !important; } }
 
 /* режим правки */
@@ -151,14 +157,14 @@ const SCENES = [
   { label: 'Гипноз', back: P + '18-back.webp', alt: 'Вечерняя площадь: горожане с закрытыми глазами тянутся к светящемуся флакону',
     html: '<div class="cap top right" style="width:40%"><p class="eyebrow r" style="--d:.9s">творческая сила Гренуя направлена на одно:</p><p class="quote r" style="--d:1.2s">парализовать волю других</p><p class="punch r step">Это больше похоже на гипноз, чем на диалог через искусство.</p></div>' },
   // первая подпись этого слайда пустая: к ней привязан старый сдвиг из режима правки (слайд 2), видимую подпись он не трогает
-  { label: 'Определение', back: P + '05b-back.webp', dim: true,
+  { label: 'Определение', back: P + '05b-dim.webp', dim: true,
     html: '<div class="cap" style="display:none"></div>' +
       '<div class="cap center" style="bottom:auto; top:230px"><p class="eyebrow r">я буду называть творчеством к жизни</p><p class="quote r" style="--d:1.2s">способность превратить пережитое в форму, обращённую к другому и оставляющую ему свободу ответить</p><p class="punch r step" style="margin-top:50px">Творчество к смерти, напротив, исключает возможность диалога,<br>гипнотизируя адресата.</p></div>' },
   { label: 'Перенос', back: P + '05b-back.webp', alt: 'Лавка парфюмера: Гренуй переливает духи, Бальдини поражён',
     figs: [{ src: P + '05-fig-g.webp', left: 25, top: 32, width: 20, d: .55, behind: true }, { src: P + '05-fig-baldini2.webp', left: 51, top: 31, width: 24, d: .55, behind: true }],
     fronts: [{ src: P + '05-front.webp', left: -1, top: 45, width: 102, d: .8 }],
-    html: '<div class="cap top center dark" style="left:120px; right:120px; top:90px"><p class="quote r">В переносе также присутствует творчество</p><p class="punch r step" style="margin-top:6px; font-size:40px; color:#F2EADC">На духи Гренуя тоже можно посмотреть как на перенос.<br>Отвечали на него все, но только так, как он предписывал.</p></div>' +
-      '<div class="cap center" style="left:300px; right:300px"><div class="labels r" style="--d:1.6s">' + lab('К жизни или к смерти', 'зависит от того, какие возможности к ответу есть у терапевта и насколько силён компонент нападения на связи') + lab('Творчество к жизни', 'возникает именно там, где двое стремятся выйти из предначертанных ролей') + '</div></div>' },
+    html: '<div class="cap top center dark" style="left:120px; right:120px; top:90px"><p class="quote r">В переносе тоже есть творчество</p><p class="punch r step" style="margin-top:6px; font-size:40px; color:#F2EADC">Духи Гренуя тоже похожи на перенос:<br>отвечали на них все, но только так, как он предписал.</p></div>' +
+      '<div class="cap center" style="left:300px; right:300px"><div class="labels r" style="--d:1.6s">' + lab('Обращено к жизни', 'там, где двое могут выйти из предначертанных ролей') + '</div></div>' },
   // оба года на одном слайде: в тексте на них один щелчок, 1767 появляется сам
   { label: 'Круг', back: P + '02-back.webp', alt: 'Рыбный рынок в жаркий день, торговка с ножом',
     figs: [{ src: P + '02-fig.webp', left: 24, top: 30, width: 19, d: .6, behind: true, enter: 'left' }],
@@ -171,15 +177,15 @@ const SCENES = [
     figs: [{ src: P + '07-fig-nurse.webp', left: 9, top: 41, width: 20, d: .65, enter: 'left', at: 1.0 },
            { src: P + '07-fig-monk.webp', left: 29, top: 42, width: 20, d: .6, enter: 'right', at: 1.0 }],
     html: '<div class="cap right dark" style="width:44%"><p class="quote r">От Гренуя<br>ничем не пахнет</p><p class="punch r" style="--d:2.4s; color:#F2EADC">Монаха Терье пугает то, что к нему принюхивается тот, кого он воспринять не может.</p></div>' },
-  { label: 'Два ответа', back: P + '07-back.webp', dim: true,
+  { label: 'Два ответа', back: P + '07-dim.webp', dim: true,
     html: '<div class="cap center" style="bottom:auto; top:220px"><p class="eyebrow r">что значит это «не пахнет»?</p><p class="quote r" style="--d:1.2s">Я вижу два ответа</p><div class="r step" style="margin-top:30px"><p class="punch">От ответа зависит, что Гренуй искал.</p><div class="labels" style="margin-top:40px">' + lab('Его ещё нет', 'он ищет рождения') + lab('Некому показать ему его запах', 'он ищет отмены приговора') + '</div></div></div>' },
-  { label: 'Первый ответ', back: P + '02-back.webp', dim: true,
+  { label: 'Первый ответ', back: P + '02-dim.webp', dim: true,
     html: '<div class="cap center" style="bottom:auto; top:170px"><p class="eyebrow r">первый ответ</p><p class="quote r" style="--d:1.2s">Его как субъекта ещё нет: он не появился в глазах матери и не был никем отражён</p><div class="labels r" style="--d:1.8s; margin-top:40px">' + lab('Ни объект, ни субъект', 'в нём ещё некого узнать', 'отвращение по Кристевой') + '</div><p class="punch r step" style="margin-top:40px">Тогда поиск запаха — это попытка впервые появиться в чужих глазах,<br>то есть родиться.</p></div>' },
   { label: 'Второй ответ', back: P + '19-back.webp', alt: 'Мансарда ночью: Гренуй стоит спиной к нам перед старым зеркалом, в зеркале только туман',
     figs: [{ src: P + '01-fig.webp', left: 24.5, top: 31, width: 9, d: .55, enter: 'up' }],
     html: '<div class="cap top right" style="width:46%"><p class="eyebrow r" style="--d:.9s">второй ответ</p><p class="quote r" style="--d:1.2s">Свой запах не чувствует никто. О нём мы узнаём от других, как о своём лице из зеркала.</p></div>' +
       '<div class="cap right" style="width:46%"><p class="punch r step">«Не пахнет» — первое, что о нём сказали, и он принял это за правду о себе.</p><p class="punch r step" style="color:#E8DDC9">Тогда он ищет не рождения, а отмены приговора: если бы я пах, от меня бы не отказались.</p></div>' },
-  { label: 'Использовали', back: P + '05-back.webp', dim: true,
+  { label: 'Использовали', back: P + '05-dim.webp', dim: true,
     figs: [{ src: P + '08-fig-gaillard.webp', left: 10.6, top: 17, width: 16.2, d: .6, at: .9 }, { src: P + '08-fig-grimal.webp', left: 30.3, top: 17, width: 18.7, d: .6, at: 1.2 },
            { src: P + '05-fig-baldini.webp', left: 51.1, top: 17, width: 18.6, d: .6, at: 1.5 }, { src: P + '08-fig-marquis.webp', left: 72.3, top: 17, width: 17.9, d: .6, at: 1.8 }],
     html: '<div class="cap center" style="bottom:90px"><p class="quote r" style="--d:2.4s">Вереница людей, и каждый берёт своё</p><p class="punch r step">Его использовали, но не любили. Полезность заменяет любовь.</p></div>' },
@@ -187,30 +193,35 @@ const SCENES = [
     figs: [{ src: P + '09-fig-girl.webp', left: 59, top: 21, width: 24, d: .55, behind: true, enter: 'up', at: 1.0 }, { src: P + '09-fig-g.webp', left: 30, top: 30, width: 20, d: .55, behind: true, enter: 'left', at: 1.8 }],
     fronts: [{ src: P + '09-front.webp', left: 8, top: 52.5, width: 92, d: .7 }],
     smell: ['M 74.5 45 C 70 34, 62 40, 56 36 S 50 34, 47 36.5', 'M 66 29 C 61 24, 57 34, 53 32 S 49 35, 47 37', 'M 73 47 C 68 56, 60 48, 55 42 S 50 38, 47.5 37.5'],
-    html: '<div class="cap center dark" style="bottom:50px"><p class="quote r" style="--d:1.4s; font-size:58px">Никто не воспринимал его как что-то большее, чем часть,<br>и он не видит целым никого.</p></div>' },
-  { label: 'Частичные объекты', back: P + '09-back.webp', dim: true,
-    html: '<div class="cap center" style="bottom:auto; top:220px"><p class="eyebrow r">Мелани Кляйн назвала бы это</p><p class="quote r" style="--d:1.2s">миром частичных объектов</p><div class="labels r step" style="margin-top:50px">' + lab('Младенец', 'Сначала знает часть матери: запах, грудь.', 'у Мелани Кляйн') + lab('Гренуй', 'Так и остаётся на этом этапе. Ему нужна не девушка, а её запах.', 'в романе') + '</div></div>' },
-  { label: 'Духи', back: P + '13-back.webp', dim: true,
+    html: '<div class="cap center dark" style="bottom:50px"><p class="quote r" style="--d:1.4s; font-size:58px">Гренуя никто не видел целым —<br>и он не видит целым никого.</p></div>' },
+  { label: 'Частичные объекты', back: P + '09-dim.webp', dim: true,
+    html: '<div class="cap center" style="bottom:auto; top:220px"><p class="eyebrow r">Мелани Кляйн назвала бы это</p><p class="quote r" style="--d:1.2s">миром частичных объектов</p><div class="labels r step" style="margin-top:50px">' + lab('Младенец', 'Сначала знает не мать, а грудь.', 'у Мелани Кляйн') + lab('Гренуй', 'Для него такая часть — запах. Ему нужна не девушка, а её запах.', 'в романе') + '</div></div>' },
+  { label: 'Духи', back: P + '13-dim.webp', dim: true,
     html: '<div class="cap center" style="bottom:auto; top:240px"><p class="quote r">Сначала маска, потом духи</p><div class="labels r" style="--d:1.6s; margin-top:50px">' + lab('Маска', 'человеческий запах, который он варит себе и носит, — и его начинают замечать') + lab('Духи', 'из двадцати пяти убитых девушек — за них его будут любить') + '</div></div>' },
   { label: 'Шедевр', back: P + '13-back.webp', alt: 'Мастерская ночью: ряд пустых пузырьков и один светящийся флакон',
     html: '<div class="cap top center"><p class="big r" style="--d:.8s; font-size:84px">Двадцать пять девушек.</p><p class="big r" style="--d:1.8s; font-size:84px">Двадцать пять убийств.</p><p class="big r" style="--d:2.8s; font-size:84px">Один флакон.</p></div>' },
   { label: 'Грас', back: P + '14c-back.webp', alt: 'Праздничная площадь в Грасе: на помосте Гренуй с платком, толпа в экстазе',
     figs: [{ src: P + '14-fig-g.webp', left: 59.5, top: 23.5, width: 9, d: 0, enter: 'up' }, { src: P + '14-fig-crowd.webp', left: 10, top: 60, width: 80, d: .95, sway: false }],
     html: '<div class="cap top left dark" style="left:110px; width:44%; top:90px"><p class="quote r" style="--d:1.6s">Толпа падает перед ним в экстазе</p></div>' },
-  { label: 'Ответы сходятся', back: P + '14c-back.webp', dim: true,
-    html: '<div class="cap center" style="bottom:auto; top:200px"><p class="eyebrow r">здесь оба ответа сходятся</p><div class="labels r" style="--d:1.2s">' + lab('Если он искал рождения', 'в Грасе его видят все, но видят не его') + lab('Если искал отмены приговора', 'сцена с кормилицей переиграна: теперь от него не отказываются. Но это ничего не меняет') + '</div><p class="quote r step" style="margin-top:50px">Любовь достаётся маске.</p></div>' },
+  { label: 'Ответы сходятся', back: P + '14c-dim.webp', dim: true,
+    html: '<div class="cap center" style="bottom:auto; top:200px"><p class="eyebrow r">здесь оба ответа сходятся</p><div class="labels r" style="--d:1.2s">' + lab('Если он искал рождения', 'в Грасе его видят все, но видят не его') + lab('Если искал отмены приговора', 'сцена с кормилицей переиграна: теперь от него не отказываются') + '</div><p class="quote r step" style="margin-top:50px">Но любовь достаётся маске.</p></div>' },
+  { label: 'По его нотам', back: P + '14c-back.webp', alt: 'Праздничная площадь в Грасе: Гренуй на помосте, толпа тянется к нему',
+    figs: [{ src: P + '14-fig-g.webp', left: 59.5, top: 23.5, width: 9, d: 0, enter: 'up' }, { src: P + '14-fig-crowd.webp', left: 10, top: 60, width: 80, d: .95, sway: false }],
+    html: '<div class="cap top left dark" style="left:110px; width:44%; top:90px"><p class="quote r" style="--d:1.2s; font-size:66px">Толпа отвечает ему по его нотам: её воля не встречена, а подчинена</p></div>' },
+  { label: 'Триумф воли', back: P + '18-dim.webp', dim: true,
+    html: '<div class="cap center" style="bottom:auto; top:260px"><p class="eyebrow r">Нюрнберг, 1934 год</p><p class="big r" style="--d:1.2s">«Триумф воли»</p><p class="cite r" style="--d:1.5s; font-size:32px">фильм Лени Рифеншталь</p><p class="punch r" style="--d:2.4s; margin-top:50px">Воля там одна на всех.</p></div>' },
   { label: 'Режиссёр', back: P + '15-back.webp', alt: 'Утро после казни: пустой помост, на мостовой платки и лепестки',
-    html: '<div class="cap top center dark"><p class="quote r" style="--d:1.2s">Толпа отвечает ему по его нотам:<br>её воля не встречена, а подчинена</p><p class="punch r step">Духи повторяют первую сцену, только теперь он режиссёр:<br>«Вы меня примете, хотите вы того или нет»</p></div>' +
-      '<div class="cap center dark"><p class="punch r step" style="color:#E8DDC9">Наутро в Грасе стыд и забвение:<br>произошедшее никого не меняет, не становится опытом.</p></div>' },
+    html: '<div class="cap top center dark"><p class="quote r" style="--d:1.2s">Духи повторяют первую сцену,<br>только теперь Гренуй режиссёр</p><p class="punch r" style="--d:2s; color:#F2EADC">«Вы меня примете, хотите вы того или нет»</p></div>' +
+      '<div class="cap center dark"><p class="punch r step" style="color:#F2EADC">Но наутро в Грасе остаются только стыд и забвение:<br>произошедшее не становится опытом.</p></div>' },
   { label: 'Конец', back: P + '03-back.webp', alt: 'Ночное кладбище Невинных, бродяги тянутся к костру',
     figs: [{ src: P + '03-fig.webp', left: 3, top: 50, width: 44, d: .6, behind: true }],
     fronts: [{ src: P + '03-front.webp', left: 0, top: 67, width: 100, d: .85 }],
     html: '<div class="cap top right dark" style="top:200px"><p class="eyebrow r" style="--d:.9s">Гренуй возвращается в свою колыбель</p><p class="quote r" style="--d:1.2s">Буквальная форма принятия — поглощение</p></div>' },
-  { label: 'Так творчество ли это?', back: P + '14c-back.webp', dim: true,
-    html: '<div class="cap center" style="bottom:auto; top:220px"><p class="eyebrow r">та же сила, что движет любым художником: жадная, всевидящая, беспощадная к материалу</p><p class="quote r" style="--d:1.2s">Так творчество ли это? Да.</p><div class="labels r step" style="margin-top:50px">' + lab('Творчество к жизни', 'форма, обращённая к другому и оставляющая ему свободу ответить') + lab('Творчество к смерти', 'обращено к другому только затем, чтобы его захватить. Но ни родиться, ни быть принятым без воли другого нельзя') + '</div></div>' },
+  { label: 'Так творчество ли это?', back: P + '14c-dim.webp', dim: true,
+    html: '<div class="cap center" style="bottom:auto; top:220px"><p class="eyebrow r">та же сила, что движет любым художником: жадная, всевидящая, беспощадная к материалу</p><p class="quote r" style="--d:1.2s">Так творчество ли это? Да.</p><div class="labels r step" style="margin-top:50px">' + lab('Творчество к жизни', 'форма, обращённая к другому и оставляющая ему свободу ответить') + lab('Творчество к смерти', 'обращено к другому только затем, чтобы его захватить. А без воли другого нельзя ни родиться, ни быть принятым') + '</div></div>' },
   { label: 'Кабинет', back: P + '16-back.webp', alt: 'Вечерний кабинет аналитика, между креслами дымка',
-    html: '<div class="cap top center"><p class="quote r">Рядом с некоторыми ничем не пахнет</p><div class="chips r" style="--d:1.3s; justify-content:center"><span class="chip">бесплодные поиски</span><span class="chip">ощущение пустоты</span><span class="chip">невозможность диалога</span></div></div>' +
-      '<div class="cap center"><div class="labels r step">' + lab('Может быть, символически человек ещё не родился', 'узнать о нём можно только телом: по сонливости, по пустоте, скуке') + lab('Пациент ставит нас на место кормилицы', 'и всё решает, насколько мы можем вынести это') + '</div></div>' },
+    html: '<div class="cap top center dark"><p class="quote r">Духи нужны тому, кто не чует себя</p><p class="punch r" style="--d:1.8s; color:#F2EADC">Рядом с ним ничем не пахнет, и кажется, что переноса нет.</p></div>' +
+      '<div class="cap center"><div class="labels r step">' + lab('Может быть, он ещё не родился', 'и узнать о нём можно только телом: по сонливости, пустоте, скуке') + lab('А может быть, ему сказали, что он не пахнет', 'и он поверил') + lab('В обоих случаях он ставит нас на место кормилицы', 'и всё решает, вернём ли мы его обратно') + '</div></div>' },
   { label: 'Финал', back: P + '17-back.webp', alt: 'Кладбище на рассвете, пепел костра и пустой флакон',
     html: '<div class="cap top center dark"><p class="quote r">Гренуя в конце съели и так и не учуяли.</p><p class="quote r step" style="margin-top:24px">Наша работа — учуять того, кто сам себя не чует.</p></div>' },
   { label: 'Спасибо', end: true,
@@ -244,14 +255,14 @@ SCENES.forEach((sc, i) => {
       // запах — разноцветные светлячки, плывущие по путям от неё к нему (координаты путей в % кадра)
       const cols = ['#FFE08A', '#FFB8C8', '#BDF2D0', '#C9B8FF', '#FFC98A', '#FFF4C2'];
       let rnd = 7 + i; const R = () => (rnd = (rnd * 9301 + 49297) % 233280) / 233280;
-      let defs = '<filter id="glow' + i + '" x="-3" y="-3" width="7" height="7"><feGaussianBlur stdDeviation="1.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>', bugs = '';
+      let defs = cols.map((c, n) => '<radialGradient id="glow' + i + '_' + n + '"><stop offset="0" stop-color="' + c + '"/><stop offset=".3" stop-color="' + c + '" stop-opacity=".85"/><stop offset=".55" stop-color="' + c + '" stop-opacity=".3"/><stop offset="1" stop-color="' + c + '" stop-opacity="0"/></radialGradient>').join(''), bugs = '';
       sc.smell.forEach((d, k) => {
         for (let j = 0; j < 13; j++) {
           let n = 0;
           const jd = d.replace(/-?\d+(\.\d+)?/g, v => { const isX = (n++ % 2 === 0); const off = (R() - .5) * 3.2; return ((parseFloat(v) + off) * (isX ? 1.7778 : 1)).toFixed(2); });
-          const id = 'fp' + i + '_' + k + '_' + j, dur = (5.5 + R() * 3).toFixed(2), beg = (-R() * 9).toFixed(2), r = (.6 + R() * .7).toFixed(2), c = cols[Math.floor(R() * cols.length)];
+          const id = 'fp' + i + '_' + k + '_' + j, dur = (5.5 + R() * 3).toFixed(2), beg = (-R() * 9).toFixed(2), r = ((.6 + R() * .7) * 2.6).toFixed(2), c = Math.floor(R() * cols.length);
           defs += '<path id="' + id + '" d="' + jd + '"/>';
-          bugs += '<circle r="' + r + '" fill="' + c + '" filter="url(#glow' + i + ')"><animateMotion dur="' + dur + 's" begin="' + beg + 's" repeatCount="indefinite"><mpath href="#' + id + '"/></animateMotion>' +
+          bugs += '<circle r="' + r + '" fill="url(#glow' + i + '_' + c + ')"><animateMotion dur="' + dur + 's" begin="' + beg + 's" repeatCount="indefinite"><mpath href="#' + id + '"/></animateMotion>' +
             '<animate attributeName="opacity" values="0;1;.35;1;.6;1;0" dur="' + dur + 's" begin="' + beg + 's" repeatCount="indefinite"/></circle>';
         }
       });
@@ -266,9 +277,22 @@ SCENES.forEach((sc, i) => {
   stage.appendChild(s);
 });
 const slides = [...stage.querySelectorAll('.slide')];
+const loadSlide = s => { if (s) s.querySelectorAll('img').forEach(im => {
+  if (im.dataset.src) { im.decoding = 'async'; im.src = im.dataset.src; im.removeAttribute('data-src'); }
+  im.decode?.().catch(() => {});      // распаковать до показа, чтобы переход не подвисал
+}); };
+let aroundT;
 function loadAround(i) {
-  for (let j = i - 1; j <= i + 2; j++) if (slides[j]) slides[j].querySelectorAll('img[data-src]').forEach(im => { im.src = im.dataset.src; im.removeAttribute('data-src'); });
+  loadSlide(slides[i]);
+  clearTimeout(aroundT);
+  aroundT = setTimeout(() => { [i + 1, i + 2, i - 1].forEach(j => loadSlide(slides[j])); }, first ? 0 : 1700);
 }
+// остальные картинки тихо докачиваются в фоне, чтобы показ не зависел от сети
+addEventListener('load', () => setTimeout(() => {
+  const srcs = [...new Set([...stage.querySelectorAll('img[data-src]')].map(im => im.dataset.src))];
+  const step = () => { const u = srcs.shift(); if (u) fetch(u).then(r => r.blob()).catch(() => {}).then(() => setTimeout(step, 150)); };
+  step();
+}, 2500));
 
 // задник вписывается в кадр целиком по ширине или высоте
 function layoutStages() {
@@ -346,6 +370,7 @@ function show(i, fromEnd) {
   } else slides.forEach(s => { if (s !== nextS) s.classList.remove('on'); });
   nextS.classList.add('current'); nextS.classList.remove('on'); void nextS.offsetWidth; nextS.classList.add('on');
   cur = i; t0 = 0;
+  slides.forEach(s => s.querySelectorAll('svg.smell').forEach(v => s === nextS ? v.unpauseAnimations() : v.pauseAnimations()));
   const st = steps(slides[i]);
   stepIdx = fromEnd ? st.length : 0;
   st.forEach((e, k) => e.classList.toggle('shown', k < stepIdx));
